@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォーム返信の下書き｜Googleフォームの回答から返信文をまとめて作る（無料・アプリエ）</title>
+<meta name="description" content="Googleフォームの予約・問い合わせの回答を貼るだけで、一人ずつの返信文の下書きをまとめて作る無料の道具。入力した内容はこのページの外へ送りません。教室・小さなお店・個人の仕事向け。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf9ee;--green:#0f766e;--deep:#0b3d40;--yellow:#f6c955;--line:#e5dcc4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--deep);font-family:"Noto Sans JP",sans-serif;line-height:1.7}
+header{background:var(--deep);color:#fff;padding:28px 20px 24px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0}
+.tag{display:inline-block;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:4px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.4}
+h1 span{display:inline-block;background:linear-gradient(transparent 62%,var(--yellow) 62%);color:var(--deep);padding:0 4px}
+header p{margin:0;opacity:.9;font-size:15px}
+main{padding:24px 0 40px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2 b{background:var(--green);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.hint{font-size:13px;color:#4b6b6d;margin:0 0 10px}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14px;color:var(--deep);background:#fffdf7}
+#src{height:150px}#tpl{height:200px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{font:inherit;font-weight:700;border:none;border-radius:8px;padding:9px 16px;cursor:pointer}
+.main{background:var(--green);color:#fff}
+.sub{background:#fff;color:var(--green);border:1px solid var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#eef6f5;color:var(--green);border:1px solid #cfe4e1;border-radius:20px;padding:2px 10px;font-size:13px;cursor:pointer}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px;background:#fffdf7}
+.card h3{font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card pre{white-space:pre-wrap;margin:0;font:inherit;font-size:14px}
+.card button{padding:5px 12px;font-size:13px}
+.warn{color:#9a3412;font-size:13px}
+.safe{background:#eef6f5;border-left:4px solid var(--green);padding:10px 12px;font-size:13px;border-radius:4px;margin:0}
+footer{background:var(--deep);color:#fff;padding:24px 0;font-size:14px}
+footer a{color:var(--yellow)}
+@media (max-width:600px){h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">無料の道具｜アプリエ</span>
+<h1>フォームの回答から、<span>返信文の下書き</span>をまとめて作る</h1>
+<p>Googleフォームの予約・問い合わせの回答を貼るだけ。一人ずつの返信文ができて、ボタンひとつで写せます。</p>
+</div></header>
+
+<main><div class="wrap">
+<p class="hint" style="margin:0 0 10px"><b>無料でできること：</b>Googleフォーム（またはスプレッドシート・CSV）の回答から、一人ずつの返信文をまとめて作り、ワンクリックで写せます。何件でも無料・登録なし。</p>
+<p class="safe">貼った内容は、このページの外へ一切送りません（あなたのブラウザの中だけで作ります）。登録も不要です。</p>
+
+<section>
+<h2><b>1</b>回答を貼る</h2>
+<p class="hint">回答のスプレッドシートを開き、1行目（見出し）ごと範囲を選んでコピー → ここに貼り付けます。CSV でも大丈夫です。</p>
+<textarea id="src" placeholder="タイムスタンプ	お名前	ご希望日	コース	メールアドレス&#10;2026/12/17 10:02:11	山田 花子	12月21日（日）10時	体験レッスン	hanako@example.com"></textarea>
+<div class="row"><button class="sub" id="sample">見本の回答を入れてみる</button><span id="info" class="hint"></span></div>
+</section>
+
+<section>
+<h2><b>2</b>返信文のひな形</h2>
+<p class="hint">{ } で囲んだ所に、回答の中身が入ります。下の見出しを押すと、その場所に差し込めます。</p>
+<textarea id="tpl"></textarea>
+<div class="chips" id="chips"></div>
+</section>
+
+<section>
+<h2><b>3</b>下書きを作る</h2>
+<div class="row"><button class="main" id="make">下書きを作る</button><button class="sub" id="copyall">全部まとめて写す</button><span id="msg" class="hint"></span></div>
+<div id="out"></div>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+<p style="margin:0 0 6px"><b>アプリエ</b>｜オーダーメイドのアプリ工房。毎日の事務を、あなた専用のアプリと自動化で軽くします。</p>
+<p style="margin:0">「うちの予約表に合わせて、メールまで自動で出したい」などの相談は、<a href="https://coconala.com/services/4592093" target="_blank" rel="noopener">ココナラのアプリエ</a>からどうぞ。</p>
+</div></footer>
+
+<script>
+const DEF_TPL = `{お名前} 様
+
+このたびはお申し込みいただき、ありがとうございます。
+以下の内容で承りました。
+
+・ご希望日：{ご希望日}
+・内容：{コース}
+
+当日お会いできるのを楽しみにしております。
+ご都合が変わった場合は、このメールへの返信でお知らせください。`;
+const SAMPLE = `タイムスタンプ\tお名前\tご希望日\tコース\tメールアドレス
+2026/12/17 10:02:11\t山田 花子\t12月21日（日）10時\t体験レッスン\thanako@example.com
+2026/12/17 11:40:05\t佐藤 一郎\t12月22日（月）18時\t月4回コース\tichiro@example.com
+2026/12/17 13:15:47\t鈴木 さくら\t12月23日（火）15時\t体験レッスン\tsakura@example.com`;
+const $ = id => document.getElementById(id);
+const tpl = $('tpl');
+tpl.value = localStorage.getItem('aprie_form_tpl') || DEF_TPL;
+tpl.addEventListener('input', () => localStorage.setItem('aprie_form_tpl', tpl.value));
+
+function parse(text){
+  text = text.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+  if(!text.trim()) return [];
+  const delim = text.split('\n')[0].includes('\t') ? '\t' : ',';
+  const rows=[]; let row=[], cell='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if(c==='"' && cell===''){ q=true; }
+    else if(c===delim){ row.push(cell); cell=''; }
+    else if(c==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
+    else cell+=c;
+  }
+  row.push(cell); rows.push(row);
+  return rows;
+}
+let head=[], body=[];
+function load(){
+  const rows = parse($('src').value);
+  head = (rows[0]||[]).map(h=>h.trim());
+  body = rows.slice(1).filter(r=>r.some(c=>c.trim()!==''));
+  $('info').textContent = head.length ? `見出し ${head.length} 列・回答 ${body.length} 件を読みました` : '';
+  const ch=$('chips'); ch.innerHTML='';
+  head.forEach(h=>{ if(!h) return; const s=document.createElement('span'); s.className='chip'; s.textContent='{'+h+'}';
+    s.onclick=()=>{ const p=tpl.selectionStart; tpl.value=tpl.value.slice(0,p)+'{'+h+'}'+tpl.value.slice(tpl.selectionEnd); tpl.dispatchEvent(new Event('input')); tpl.focus(); };
+    ch.appendChild(s); });
+}
+$('src').addEventListener('input', load);
+$('sample').onclick=()=>{ $('src').value=SAMPLE; load(); };
+let made=[];
+$('make').onclick=()=>{
+  load(); const out=$('out'); out.innerHTML=''; made=[];
+  if(!body.length){ $('msg').textContent='先に 1 に回答を貼ってください'; return; }
+  const missing=new Set();
+  body.forEach((r,i)=>{
+    const text = tpl.value.replace(/\{([^{}]+)\}/g,(m,k)=>{ const j=head.indexOf(k.trim()); if(j<0){missing.add(k);return m;} return (r[j]||'').trim(); });
+    made.push(text);
+    const name = r[head.findIndex(h=>/名前|氏名/.test(h))] || `${i+1}件目`;
+    const d=document.createElement('div'); d.className='card';
+    d.innerHTML='<h3><span></span><button class="sub">写す</button></h3><pre></pre>';
+    d.querySelector('span').textContent=`${i+1}. ${name}`;
+    d.querySelector('pre').textContent=text;
+    d.querySelector('button').onclick=e=>{ navigator.clipboard.writeText(text); e.target.textContent='写しました'; };
+    out.appendChild(d);
+  });
+  $('msg').innerHTML = `${made.length} 件できました` + (missing.size?` <span class="warn">（見出しに無い名前：${[...missing].map(x=>'{'+x+'}').join('・')}）</span>`:'');
+};
+$('copyall').onclick=()=>{ if(!made.length) return; navigator.clipboard.writeText(made.join('\n\n――――――――\n\n')); $('msg').textContent=`${made.length} 件をまとめて写しました`; };
+</script>
+</body>
+</html>
